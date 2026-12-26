@@ -52,7 +52,7 @@ its own maps, pictures and monsters (BSD licence).
 
 The engine draws 320 by 200 dots in 256 colours, 35 times a second. The panel shows black and
 white dots fastest, and takes 0.12 seconds to turn one. What Inkfiend does with that comes from
-Inkboy's picture (`apps/inkboy`, "The picture on e-ink"):
+Inkboy's picture ([rosie-inkboy](https://github.com/tahuffman1s/rosie-inkboy), "The picture on e-ink"):
 
 - **Dots, two and a half to a game dot.** The picture is 800 by 500 panel dots, two and three
   in turn to each of the game's, and every one is black or white (`src/dots.rs`), so all of it
@@ -126,7 +126,7 @@ picture and palette, raw, for tuning the greys.
 
 ## Screens
 
-![No games yet: where to put them, and Freedoom](../../docs/screenshots/inkfiend-empty.png)
+![No games yet: where to put them, and Freedoom](docs/screenshots/inkfiend-empty.png)
 
 `docs/screenshots/inkfiend-empty.png` is made with `sim/empty.txt`. No picture of a game is
 kept in the repository; `sim/play.txt` with a WAD of your own shows one.
@@ -159,3 +159,10 @@ it is changed; none of the others has been tried on the panel yet, only in the s
 - **GREYS.** Black and white dots, or the panel's quick mode of four greys.
 - **AT REST.** A picture that stands still is shown once more in greys, which takes the
   quick mode's shadows away.
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.

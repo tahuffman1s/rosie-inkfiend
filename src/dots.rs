@@ -3,7 +3,7 @@
 //! The engine draws 320 by 200 dots, each a colour of its palette. On the panel that is
 //! 800 by 500 dots (two and a half panel dots to one of the game's, two and three in
 //! turn), every one black or white, so that it can go out in the panel's quickest mode,
-//! as Inkboy's picture does (`apps/inkboy`, "The picture on e-ink"):
+//! as Inkboy's picture does (rosie-inkboy, "The picture on e-ink"):
 //!
 //! - **Greys are a pattern fixed to the screen.** A dot is black when the game's grey
 //!   there is darker than its place in a 4 by 4 ordered pattern (17 greys). The pattern
