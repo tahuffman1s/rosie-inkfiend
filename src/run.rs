@@ -689,13 +689,17 @@ impl Panel for Traced<'_> {
         &mut self,
         frame: &tusche::Frame,
         updates: &[tusche::Update],
-    ) -> Result<(), tusche::Full> {
+    ) -> Result<(), tusche::Refused> {
         self.leave = updates.iter().any(|u| u.mode == Mode::Mono);
         self.display.present(frame, updates)
     }
 
     fn supports(&self, mode: Mode) -> bool {
         self.display.supports(mode)
+    }
+
+    fn cleans_unchanged(&self) -> bool {
+        self.display.cleans_unchanged()
     }
 }
 
@@ -705,6 +709,8 @@ struct Play {
     show: Presenter,
     changed: Vec<usize>,
     quick: Waveform,
+    /// The display's last answer was a failure (said once).
+    failed: bool,
 }
 
 impl Play {
@@ -752,6 +758,7 @@ impl Play {
             show: Presenter::new(picture, PTILE as u32, pace, opts),
             changed: Vec::new(),
             quick,
+            failed: false,
         }
     }
 
@@ -786,6 +793,15 @@ impl Play {
     /// turned go out.
     fn flush(&mut self, cx: &mut Ctx, c: &mut Canvas, now: u64) {
         let w = c.width as usize;
+        // A top-up where the display has one now (eros's driver, with its `top_up`
+        // setting on): what stands is driven the rest of the way to black or white
+        // while the picture moves. With the display's own times, and for a picture in
+        // black and white only.
+        let opts = self.show.options();
+        let top_up = if opts.quick == Mode::Quick4 { None } else { tusche_rosie::top_up(cx) };
+        if opts.top_up != top_up {
+            self.show.set_options(Options { top_up, ..opts });
+        }
         let dots = &mut self.dots;
         let mut panel = Traced {
             display: tusche_rosie::Display::new(cx, self.quick),
@@ -802,6 +818,13 @@ impl Play {
                 "t={now} tiles={tiles} rects={updates} leave={}",
                 panel.leave
             );
+        }
+        // The display failed, and not for want of room: what was due is owed and is sent
+        // again by itself. Said once a failure, for whoever reads the log.
+        if done == Flush::Failed && !std::mem::replace(&mut self.failed, true) {
+            eprintln!("inkfiend: the display did not take the picture (not for want of room)");
+        } else if matches!(done, Flush::Sent { .. } | Flush::Rested { .. }) {
+            self.failed = false;
         }
     }
 }
