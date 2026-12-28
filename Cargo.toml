@@ -1,6 +1,6 @@
 [package]
 name = "rosie-inkfiend"
-version = "0.1.9"
+version = "0.1.10"
 edition = "2021"
 # The app's own code is AGPL-3.0-or-later; the engine in doom/ is GPL-2.0-or-later
 # (doomgeneric, from id Software's released source), which the whole binary is then
@@ -19,9 +19,9 @@ name = "inkfiend"
 path = "src/main.rs"
 
 [dependencies]
-rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "c18d6b656720" }
+rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "ef282de03305" }
 tusche = { git = "https://github.com/tahuffman1s/tusche", rev = "7ba0bb3" }
-tusche-rosie = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "c18d6b656720" }
+tusche-rosie = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "ef282de03305" }
 # Freedoom, fetched on request: the same HTTPS stack as Rosie's store (rustls, certificates verified).
 ureq = { version = "2", default-features = false, features = ["tls"] }
 sha2 = "0.10"
